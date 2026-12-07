@@ -1,9 +1,14 @@
+const dns = require('node:dns');
+dns.setServers(['8.8.8.8']);
+
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./database/connectDB.js');
 const Requestlogger = require('./middlewares/logger.js');
-const errorhandler = require('./middlewares/errorHandler.js'); 
+const errorhandler = require('./middlewares/errorHandler.js');
+const noteRoutes= require('./routes/note.route');
+
 
 
 const app = express();
@@ -16,6 +21,8 @@ app.use(express.json());
 app.use(cors('*'));
 
 app.use(Requestlogger);
+
+app.use('/api/notes',noteRoutes);
 
 app.use(errorhandler);
 
