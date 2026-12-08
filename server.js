@@ -8,6 +8,7 @@ const connectDB = require('./database/connectDB.js');
 const Requestlogger = require('./middlewares/logger.js');
 const errorhandler = require('./middlewares/errorHandler.js');
 const noteRoutes= require('./routes/note.route');
+const authRoutes = require('./routes/auth.route');
 
 
 
@@ -23,6 +24,7 @@ app.use(cors('*'));
 app.use(Requestlogger);
 
 app.use('/api/notes',noteRoutes);
+app.use('/api/auth', authRoutes);
 
 app.use(errorhandler);
 
