@@ -48,6 +48,11 @@ isArchived: {
   default: false
 },
 
+archivedAt: {
+  type: Date,
+  default: null
+},
+
 wordCount: {
   type: Number,
   default: 0

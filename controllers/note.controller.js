@@ -233,11 +233,47 @@ const getRecentNote = async (req, res, next) => {
     }
 };
 
+const getAllCategories = async (req, res) => {
+  try {
+    const filter = req.user ? { author: req.user.id || req.user._id } : {};
+    const categories = await Note.distinct("category", filter);
+    // Remove empty / null categories
+    const cleanCategories = categories.filter(Boolean);
+
+    res.status(200).json({
+      message: "Categories fetched successfully",
+      count: cleanCategories.length,
+      categories: cleanCategories
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to fetch categories", error: error.message });
+  }
+};
+
+const getAllTags = async (req, res) => {
+  try {
+    const filter = req.user ? { author: req.user.id || req.user._id } : {};
+    const tags = await Note.distinct("tags", filter);
+    // Remove empty / null tags
+    const cleanTags = tags.filter(Boolean);
+
+    res.status(200).json({
+      message: "Tags fetched successfully",
+      count: cleanTags.length,
+      tags: cleanTags
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to fetch tags", error: error.message });
+  }
+};
+
 module.exports = {
     createNote,
     getAllNote,
     getNoteById,
     updateNote,
     deleteNote,
-    getRecentNote
+    getRecentNote,
+    getAllCategories,
+    getAllTags
 };
