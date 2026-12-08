@@ -108,6 +108,11 @@ const getAllNote = async (req, res, next) => {
             sortOptions = { title: -1 };
         }
 
+        if (req.query.pinned === "true") filter.isPinned = true;
+            if (req.query.favourite === "true") filter.isFavourite = true;
+               if (req.query.archived === "true") filter.isArchived = true;
+    else filter.isArchived = { $ne: true }; // hide archived by default
+
         const currentPage = Math.max(1, parseInt(page) || 1);
         const pageLimit = Math.max(1, Math.min(100, parseInt(limit) || 10));
 

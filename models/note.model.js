@@ -31,7 +31,32 @@ const noteSchema = new mongoose.Schema({
         type: String,
         enum: ['draft'],
         default: 'draft'
-    }
+    },
+
+    isPinned: {
+  type: Boolean,
+  default: false
+},
+
+isFavourite: {
+  type: Boolean,
+  default: false
+},
+
+isArchived: {
+  type: Boolean,
+  default: false
+},
+
+wordCount: {
+  type: Number,
+  default: 0
+},
+
+readingTime: {
+  type: Number,
+  default: 0
+},
 }, {
     timestamps: true
 });
@@ -40,7 +65,17 @@ noteSchema.index({
     title: 'text',
     content: 'text',
     category: 'text',
-    tags: 'text'
+    tags: 'text' 
+
 });
+
+noteSchema.pre("save", function (next) {
+  const text = `${this.title || ""} ${this.content || ""}`.trim();
+  const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+  this.wordCount = words;
+  this.readingTime = Math.max(1, Math.ceil(words / 200)); // 200 wpm
+  next();
+});
+
 
 module.exports = mongoose.model('Note', noteSchema);
