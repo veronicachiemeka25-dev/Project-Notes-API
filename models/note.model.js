@@ -78,8 +78,8 @@ noteSchema.pre("save", function (next) {
   const text = `${this.title || ""} ${this.content || ""}`.trim();
   const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
   this.wordCount = words;
-  this.readingTime = Math.max(1, Math.ceil(words / 200)); // 200 wpm
-  next();
+  this.readingTime = Math.max(1, Math.ceil(words / 200)); 
+
 });
 
 

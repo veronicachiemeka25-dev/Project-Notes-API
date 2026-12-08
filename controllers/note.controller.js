@@ -233,7 +233,7 @@ const getRecentNote = async (req, res, next) => {
     }
 };
 
-const getAllCategories = async (req, res) => {
+const getAllCategories = async (req, res, next) => {
   try {
     const filter = req.user ? { author: req.user.id || req.user._id } : {};
     const categories = await Note.distinct("category", filter);
@@ -250,7 +250,7 @@ const getAllCategories = async (req, res) => {
   }
 };
 
-const getAllTags = async (req, res) => {
+const getAllTags = async (req, res, next) => {
   try {
     const filter = req.user ? { author: req.user.id || req.user._id } : {};
     const tags = await Note.distinct("tags", filter);

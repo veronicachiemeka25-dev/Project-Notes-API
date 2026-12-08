@@ -336,19 +336,19 @@ Testing with Postman:
 4.  Set token variable → Run all Notes requests
 
 
-Method     Endpoint                      Expected
-POST       /api/notes                    201, wordCount > 0, readingTime >= 1
-GET        /api/notes?page=1&limit=5     200, returns totalNotes, totalPages
-GET        /api/notes?search=study       200, only matching notes
-GET        /api/notes/recent             200, recent notes
-PATCH      /api/notes/:id/pin            200, isPinned: true
-PATCH      /api/notes/:id/favourite      200, isFavourite: true
-PATCH      /api/notes/:id/archive        200, isArchived: true
-PATCH      /api/notes/:id/unarchive      200, isArchived: false
-POST       /api/notes/:id/duplicate      201, title ends with (Copy)
-GET        /api/notes?pinned=true        Only pinned notes
-GET        /api/notes?favourite=true     Only favourites
-GET        /api/notes?archived=true      Only archived
+Method         Endpoint                                       Expected
+POST       /api/notes                             201, wordCount > 0, readingTime >= 1
+GET        /api/notes?page=1&limit=5              200, returns totalNotes, totalPages
+GET        /api/notes?search=study                200, only matching notes
+GET        /api/notes/recent                      200, recent notes
+PATCH      /api/notes/:id/pin                     200, isPinned: true
+PATCH      /api/notes/:id/favourite               200, isFavourite: true
+PATCH      /api/notes/:id/archive                 200, isArchived: true
+PATCH      /api/notes/:id/unarchive               200, isArchived: false
+POST       /api/notes/:id/duplicate               201, title ends with (Copy)
+GET        /api/notes?pinned=true                 Only pinned notes
+GET        /api/notes?favourite=true              Only favourites
+GET        /api/notes?archived=true               Only archived
 
 
 screenshots/
