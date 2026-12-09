@@ -24,8 +24,13 @@ const createNote = async (req, res, next) => {
             content: savedNote.content,
             category: savedNote.category,
             tags: savedNote.tags,
-            status: savedNote.status
-        
+            status: savedNote.status,
+            wordCount: savedNote.wordCount,
+            readingTime: savedNote.readingTime,
+             isPinned: savedNote.isPinned,       
+             isFavourite: savedNote.isFavourite, 
+             isArchived: savedNote.isArchived,   
+             archivedAt: savedNote.archivedAt 
 }
         });
 
@@ -61,7 +66,13 @@ const updateNote = async (req, res, next) => {
             content: updatedNote.content,
             category: updatedNote.category,
             tags: updatedNote.tags,
-            status: updatedNote.status
+            status: updatedNote.status,
+            wordCount: updatedNote.wordCount,
+            readingTime: updatedNote.readingTime,
+             isPinned: updatedNote.isPinned,       
+             isFavourite: updatedNote.isFavourite, 
+             isArchived: updatedNote.isArchived,   
+             archivedAt: updatedNote.archivedAt 
 }
         });
 
@@ -69,7 +80,6 @@ const updateNote = async (req, res, next) => {
         next(error);
     }
 };
-
 
 const getAllNote = async (req, res, next) => {
     try {
@@ -119,9 +129,9 @@ const getAllNote = async (req, res, next) => {
         const total = await Note.countDocuments(filter);
 
         const notes = await Note.find(filter)
-            .sort(sortOptions)
-            .skip((currentPage - 1) * pageLimit)
-            .limit(pageLimit);
+            .sort({createdAt: -1 })
+            .skip((page - 1) * limit)
+            .limit(limit);
 
         res.status(200).json({
             success: true,
@@ -136,7 +146,13 @@ const getAllNote = async (req, res, next) => {
                 content: note.content,
                 category: note.category,
                 tags: note.tags,
-                status: note.status
+                status: note.status,
+                wordCount: note.wordCount,
+                readingTime: note.readingTime,
+                isPinned: note.isPinned,
+                isFavourite: note.isFavourite,
+                isArchived: note.isArchived,
+                archivedAt: note.archivedAt
             }))
         });
 
@@ -171,7 +187,14 @@ const getNoteById = async (req, res, next) => {
             content: note.content,
             category: note.category,
             tags: note.tags,
-            status: note.status
+            status: note.status,
+            wordCount: note.wordCount,
+            readingTime: note.readingTime,
+                isPinned: note.isPinned,  
+                isFavourite: note.isFavourite,
+                isArchived: note.isArchived,
+                archivedAt: note.archivedAt
+
 }
         });
 
@@ -224,7 +247,13 @@ const getRecentNote = async (req, res, next) => {
             content: note.content,
             category: note.category,
             tags: note.tags,
-            status: note.status
+            status: note.status,
+            wordCount: note.wordCount,
+            readingTime: note.readingTime,
+                isPinned: note.isPinned,
+                isFavourite: note.isFavourite,
+                isArchived: note.isArchived,
+                archivedAt: note.archivedAt   
 }))
         });
 

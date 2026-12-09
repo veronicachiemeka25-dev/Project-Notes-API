@@ -70,17 +70,17 @@ noteSchema.index({
     title: 'text',
     content: 'text',
     category: 'text',
-    tags: 'text' 
+    tags: 'text', 
+    wordCount: 1,
+    readingTime: 1
 
 });
 
-noteSchema.pre("save", function (next) {
+noteSchema.pre("save", function () {
   const text = `${this.title || ""} ${this.content || ""}`.trim();
   const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
   this.wordCount = words;
-  this.readingTime = Math.max(1, Math.ceil(words / 200)); 
-
+  this.readingTime = Math.max(1, Math.ceil(words / 200));
 });
-
 
 module.exports = mongoose.model('Note', noteSchema);

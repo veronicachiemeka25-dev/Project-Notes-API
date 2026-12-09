@@ -363,7 +363,7 @@ screenshots/
 ├── 09-archive-note.png
 ├── 10-duplicate-note.png
 ├── 11-get-pinned.png
-└── 12-get-archived.png
+└── 12-get-unarchived.png
 
  Deployment:
  Deployed on Render:
