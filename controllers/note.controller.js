@@ -12,6 +12,7 @@ const createNote = async (req, res, next) => {
             tags,
             author: req.user.userId
         });
+        
 
         const savedNote = await newNote.save();
 
