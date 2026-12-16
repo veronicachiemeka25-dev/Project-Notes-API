@@ -911,7 +911,7 @@ button {
     background: #ffffff;
     box-shadow: -6px 0 20px rgba(0, 0, 0, 0.08);
     padding: 24px 20px;
-    display: flex;
+    display: flex !important;
     flex-direction: column;
     gap: 2px;
     z-index: 99;
@@ -921,6 +921,10 @@ button {
 
 .dashboard-menu:not([hidden]) {
     transform: translateX(0);
+}
+
+.dashboard-menu[hidden] {
+    display: flex !important;
 }
 
 .dashboard-menu a,
