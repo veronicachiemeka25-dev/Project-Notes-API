@@ -371,15 +371,6 @@ notesContainer?.addEventListener('click', async event => {
             showToast(note.isFavourite ? 'Removed from favourites.' : 'Added to favourites.');
         }
 
-                method: 'PATCH'
-            });
-
-            
-            // Reload notes to reflect the change
-            await loadNotes();
-            return; // Exit early to prevent duplicate reload
-        }
-
         if (action === 'duplicate') {
             await apiRequest(`/api/notes/${noteId}/duplicate`, {
                 method: 'POST'
