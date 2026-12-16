@@ -2573,3 +2573,63 @@ button {
 .label-row {
     display: none;
 }
+
+/* =========================================
+   ARCHIVED NOTES STYLING
+   ========================================= */
+
+/* Archived badge styling */
+.archived-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: #f3f4f6;
+    color: #6b7280;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Archived note card styling */
+.archived-note {
+    border-left: 3px solid #9ca3af !important;
+    background: #fafafa !important;
+}
+
+.archived-note:hover {
+    background: #f5f5f5 !important;
+    border-left-color: #6b7280 !important;
+}
+
+/* Archived tab filter styling */
+.filter-tab[data-filter="archived"] {
+    background: linear-gradient(135deg, #6b7280 0%, #9ca3af 100%);
+    color: #ffffff;
+}
+
+.filter-tab[data-filter="archived"]:hover {
+    background: linear-gradient(135deg, #4b5563 0%, #6b7280 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.filter-tab[data-filter="archived"].active {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+    color: #ffffff;
+}
+
+/* Primary action button (for unarchive) */
+.note-actions .primary-action {
+    background: #0d47a1;
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.note-actions .primary-action:hover {
+    background: #1565c0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(13, 71, 161, 0.3);
+}
