@@ -40,7 +40,7 @@ async function loadCategories() {
                     : [];
         // Get unique categories with note counts
         const categoryMap = {};
-        activeNotes.forEach(note => {
+        allNotes.forEach(note => {
             const category = note.category || 'Uncategorized';
             if (!categoryMap[category]) {
                 categoryMap[category] = 0;
