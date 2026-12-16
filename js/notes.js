@@ -305,9 +305,9 @@ notesContainer?.addEventListener('click', async event => {
 
     if (!noteId) return;
 
+    // For archived notes, we need to handle them differently
+    // since they might not be in the allNotes array
     const note = allNotes.find(item => item._id === noteId);
-
-    if (!note) return;
 
     try {
         if (action === 'edit') {
@@ -325,9 +325,17 @@ notesContainer?.addEventListener('click', async event => {
             });
 
             showToast('Note deleted successfully!');
+            
+            // Reload based on current filter
+            if (currentFilter === 'archived') {
+                await loadArchivedNotes();
+            } else {
+                await loadNotes();
+            }
+            return;
         }
 
-        if (action === 'pin') {
+        if (action === 'pin' && note) {
             await apiRequest(`/api/notes/${noteId}/${note.isPinned ? 'unpin' : 'pin'}`, {
                 method: 'PATCH'
             });
@@ -335,7 +343,7 @@ notesContainer?.addEventListener('click', async event => {
             showToast(note.isPinned ? 'Note unpinned.' : 'Note pinned.');
         }
 
-        if (action === 'favourite') {
+        if (action === 'favourite' && note) {
             await apiRequest(`/api/notes/${noteId}/${note.isFavourite ? 'unfavourite' : 'favourite'}`, {
                 method: 'PATCH'
             });
@@ -357,12 +365,6 @@ notesContainer?.addEventListener('click', async event => {
             });
 
             showToast('Note unarchived successfully!');
-        }
-
-        if (action === 'delete') {
-            // Delete without changing tabs
-            await loadNotes();
-            return;
         }
 
         // Reload based on current filter
