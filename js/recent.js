@@ -213,10 +213,6 @@ notesContainer?.addEventListener('click', async event => {
         }
 
         if (action === 'delete') {
-            if (!confirm('Are you sure you want to delete this note?')) {
-                return;
-            }
-
             await apiRequest(`/api/notes/${noteId}`, {
                 method: 'DELETE'
             });

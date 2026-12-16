@@ -15,7 +15,7 @@ function showToast(message, type = 'success') {
     const container = document.getElementById('toast-container');
 
     if (!container) {
-        alert(message);
+        console.log(message);
         return;
     }
 

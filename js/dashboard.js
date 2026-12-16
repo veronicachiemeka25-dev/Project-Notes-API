@@ -18,7 +18,7 @@ function showToast(message, type = 'success') {
     const container = document.getElementById('toast-container');
 
     if (!container) {
-        alert(message);
+        console.log(message);
         return;
     }
 
@@ -344,10 +344,6 @@ notesContainer?.addEventListener('click', async event => {
         }
 
         if (action === 'delete') {
-            if (!confirm('Are you sure you want to delete this note?')) {
-                return;
-            }
-
             await apiRequest(`/api/notes/${noteId}`, {
                 method: 'DELETE'
             });

@@ -2,6 +2,25 @@
 const menuToggle = document.getElementById('menu-toggle');
 const dashboardMenu = document.getElementById('dashboard-menu');
 
+// Toast notification
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+
+    const title = document.getElementById('toast-title');
+    const text = document.getElementById('toast-message');
+
+    if (title && text) {
+        title.textContent = type === 'error' ? 'Error' : 'Success';
+        text.textContent = message;
+        container.hidden = false;
+
+        setTimeout(() => {
+            container.hidden = true;
+        }, 4000);
+    }
+}
+
 // Get saved login token
 function getToken() {
     return localStorage.getItem('token') || sessionStorage.getItem('token');
@@ -52,16 +71,14 @@ function saveSettings() {
 
     localStorage.setItem('settings', JSON.stringify(settings));
     
-    alert('Settings saved successfully!');
+    showToast('Settings saved successfully!');
 }
 
 // Reset settings
 function resetSettings() {
-    if (confirm('Are you sure you want to reset all settings to default?')) {
-        localStorage.removeItem('settings');
-        loadSettings();
-        alert('Settings reset to defaults!');
-    }
+    localStorage.removeItem('settings');
+    loadSettings();
+    showToast('Settings reset to defaults!');
 }
 
 // Save settings button

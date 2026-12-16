@@ -1,6 +1,26 @@
 // Account page JavaScript
 const menuToggle = document.getElementById('menu-toggle');
 const dashboardMenu = document.getElementById('dashboard-menu');
+
+// Toast notification
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+
+    const title = document.getElementById('toast-title');
+    const text = document.getElementById('toast-message');
+
+    if (title && text) {
+        title.textContent = type === 'error' ? 'Error' : 'Info';
+        text.textContent = message;
+        container.hidden = false;
+
+        setTimeout(() => {
+            container.hidden = true;
+        }, 4000);
+    }
+}
+
 // Get saved login token
 function getToken() {
     return localStorage.getItem('token') || sessionStorage.getItem('token');
@@ -56,9 +76,9 @@ async function loadAccountInfo() {
                 : Array.isArray(result.notes)
                     ? result.notes
                     : [];
-        document.getElementById('stats-notes').textContent = activeNotes.length;
+        document.getElementById('stats-notes').textContent = allNotes.length;
         const categories = new Set(
-            activeNotes.map(note => note.category).filter(Boolean)
+            allNotes.map(note => note.category).filter(Boolean)
         );
         document.getElementById('stats-categories').textContent = categories.size;
     } catch (error) {
@@ -67,17 +87,15 @@ async function loadAccountInfo() {
 }
 // Change password handler
 document.getElementById('change-password-btn')?.addEventListener('click', () => {
-    alert('Change password feature coming soon!');
+    showToast('Change password feature coming soon!', 'info');
 });
 // Edit profile handler
 document.getElementById('edit-profile-btn')?.addEventListener('click', () => {
-    alert('Edit profile feature coming soon!');
+    showToast('Edit profile feature coming soon!', 'info');
 });
 // Delete account handler
 document.getElementById('delete-account-btn')?.addEventListener('click', () => {
-    if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
-        alert('Delete account feature coming soon!');
-    }
+    showToast('Delete account feature coming soon!', 'info');
 });
 // Dashboard menu toggle
 menuToggle?.addEventListener('click', () => {
