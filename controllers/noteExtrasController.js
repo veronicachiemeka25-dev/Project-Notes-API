@@ -69,10 +69,43 @@ const duplicateNote = async (req, res) => {
     res.status(500).json({ message: "Failed to duplicate note", error: error.message });
   }
 };
+
+// PATCH /api/notes/:id/archive
+const archiveNote = async (req, res) => {
+  try {
+    const note = await Note.findByIdAndUpdate(
+      req.params.id, 
+      { isArchived: true, archivedAt: new Date() }, 
+      { new: true }
+    );
+    if (!note) return res.status(404).json({ message: "Note not found" });
+    res.json({ message: "Note archived", note });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to archive note", error: error.message });
+  }
+};
+
+// PATCH /api/notes/:id/unarchive
+const unarchiveNote = async (req, res) => {
+  try {
+    const note = await Note.findByIdAndUpdate(
+      req.params.id, 
+      { isArchived: false, archivedAt: null }, 
+      { new: true }
+    );
+    if (!note) return res.status(404).json({ message: "Note not found" });
+    res.json({ message: "Note unarchived", note });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to unarchive note", error: error.message });
+  }
+};
+
 module.exports = {
   pinNote,
   unpinNote,
   favouriteNote,
   unfavouriteNote,
-  duplicateNote
+  duplicateNote,
+  archiveNote,
+  unarchiveNote
 };

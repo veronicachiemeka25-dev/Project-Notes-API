@@ -90,7 +90,8 @@ const getAllNote = async (req, res, next) => {
         } = req.query;
 
         const filter = {
-            author: req.user.userId
+            author: req.user.userId,
+            isArchived: { $ne: true } // Exclude archived notes by default
         };
 
         if (category) {
@@ -145,7 +146,9 @@ const getAllNote = async (req, res, next) => {
                 wordCount: note.wordCount,
                 readingTime: note.readingTime,
                 isPinned: note.isPinned,
-                isFavourite: note.isFavourite
+                isFavourite: note.isFavourite,
+                isArchived: note.isArchived,
+                archivedAt: note.archivedAt
             }))
         });
 
@@ -287,6 +290,37 @@ const getAllTags = async (req, res, next) => {
   }
 };
 
+const getArchivedNotes = async (req, res, next) => {
+  try {
+    const notes = await Note.find({
+      author: req.user.userId,
+      isArchived: true
+    })
+      .sort({ archivedAt: -1 });
+
+    res.status(200).json({
+      success: true,
+      message: 'Archived notes retrieved successfully',
+      data: notes.map(note => ({
+        _id: note._id,
+        title: note.title,
+        content: note.content,
+        category: note.category,
+        tags: note.tags,
+        status: note.status,
+        wordCount: note.wordCount,
+        readingTime: note.readingTime,
+        isPinned: note.isPinned,
+        isFavourite: note.isFavourite,
+        isArchived: note.isArchived,
+        archivedAt: note.archivedAt
+      }))
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
     createNote,
     getAllNote,
@@ -295,5 +329,6 @@ module.exports = {
     deleteNote,
     getRecentNote,
     getAllCategories,
-    getAllTags
+    getAllTags,
+    getArchivedNotes
 };
