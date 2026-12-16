@@ -11,6 +11,7 @@
 
 html {
     height: 100%;
+    overflow-x: hidden;
 }
 
 html, body {
@@ -158,9 +159,10 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px 20px;
+    padding: 20px;
     position: relative;
     z-index: 10;
+    width: 100%;
 }
 
 .auth-container {
@@ -492,6 +494,7 @@ button {
     margin-top: auto;
     flex-shrink: 0;
     margin-bottom: 0;
+    width: 100%;
 }
 
 .footer-content {
@@ -2111,8 +2114,24 @@ button {
     }
 
     /* Auth page specific */
+    .auth-page::before {
+        width: 90%;
+        height: 40%;
+        top: -10%;
+        right: -15%;
+        opacity: 0.85;
+    }
+
+    .auth-page::after {
+        width: 70%;
+        height: 25%;
+        bottom: -3%;
+        left: -15%;
+        opacity: 0.85;
+    }
+
     .auth-header {
-        padding: 20px 20px;
+        padding: 16px 20px;
     }
 
     .auth-nav {
@@ -2127,7 +2146,8 @@ button {
     }
 
     .header-text {
-        font-size: 12px;
+        font-size: 11px;
+        display: none;
     }
 
     .header-link-button {
@@ -2136,32 +2156,44 @@ button {
     }
 
     .auth-main {
-        padding: 20px 16px;
+        padding: 16px;
+        min-height: auto;
+    }
+
+    .auth-container {
+        width: 100%;
+        max-width: 100%;
     }
 
     .auth-form-section {
-        padding: 32px 24px;
+        padding: 28px 20px;
         border-radius: 16px;
     }
 
     .auth-form-heading {
-        margin-bottom: 28px;
+        margin-bottom: 24px;
     }
 
     .auth-eyebrow {
         font-size: 11px;
+        margin-bottom: 8px;
     }
 
     .auth-form-heading h1 {
-        font-size: 28px;
+        font-size: 26px;
+        margin-bottom: 8px;
     }
 
     .auth-subtitle {
         font-size: 14px;
     }
 
+    .auth-form {
+        gap: 16px;
+    }
+
     .form-input {
-        height: 50px;
+        height: 48px;
         font-size: 14px;
         padding: 0 14px 0 46px;
     }
@@ -2186,14 +2218,14 @@ button {
     }
 
     .btn-primary {
-        height: 50px;
+        height: 48px;
         font-size: 15px;
     }
 
     .form-options {
         flex-direction: column;
         align-items: flex-start;
-        gap: 12px;
+        gap: 10px;
     }
 
     .checkbox-label {
@@ -2206,6 +2238,15 @@ button {
 
     .terms-text {
         font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .auth-divider {
+        margin: 20px 0;
+    }
+
+    .divider-text {
+        font-size: 12px;
     }
 
     .alternate-text {
@@ -2217,8 +2258,9 @@ button {
     }
 
     .auth-footer {
-        padding: 18px 20px;
+        padding: 16px 20px;
         margin-bottom: 0;
+        width: 100%;
     }
 
     .footer-content {
