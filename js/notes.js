@@ -93,6 +93,95 @@ async function loadNotes() {
     }
 }
 
+// Load archived notes
+async function loadArchivedNotes() {
+    try {
+        const result = await apiRequest('/api/notes/archived');
+
+        const archivedNotes = Array.isArray(result)
+            ? result
+            : Array.isArray(result.data)
+                ? result.data
+                : Array.isArray(result.notes)
+                    ? result.notes
+                    : [];
+
+        console.log('Archived notes loaded:', archivedNotes.length);
+
+        displayArchivedNotes(archivedNotes);
+
+    } catch (error) {
+        showToast(error.message, 'error');
+        notesContainer.innerHTML = `
+            <div class="empty-state">
+                <h3>Error loading archived notes</h3>
+                <p>${escapeHTML(error.message)}</p>
+            </div>
+        `;
+    }
+}
+
+// Display archived notes
+function displayArchivedNotes(archivedNotes) {
+    if (!notesContainer) return;
+
+    const searchTerm = searchInput?.value.trim().toLowerCase() || '';
+
+    let filteredNotes = [...archivedNotes];
+
+    // Apply search
+    if (searchTerm) {
+        filteredNotes = filteredNotes.filter(note =>
+            `${note.title} ${note.content} ${note.category || ''} ${(note.tags || []).join(' ')}`
+                .toLowerCase()
+                .includes(searchTerm)
+        );
+    }
+
+    // Update count
+    if (notesCount) {
+        const displayCount = filteredNotes.length;
+        notesCount.textContent = `${displayCount} archived ${displayCount === 1 ? 'note' : 'notes'}`;
+    }
+
+    if (filteredNotes.length === 0) {
+        notesContainer.innerHTML = `
+            <div class="empty-state">
+                <h3>No archived notes</h3>
+                <p>${searchTerm ? 'Try a different search term.' : 'You have no archived notes yet.'}</p>
+            </div>
+        `;
+        return;
+    }
+
+    notesContainer.innerHTML = filteredNotes.map(note => `
+        <article class="note-card archived-note" data-id="${escapeHTML(note._id)}">
+            <div class="note-card-header">
+                <h3>${escapeHTML(note.title)}</h3>
+                <span class="archived-badge">🗄️ Archived</span>
+            </div>
+
+            <p>${escapeHTML(note.content.substring(0, 150))}${note.content.length > 150 ? '...' : ''}</p>
+
+            <small>
+                ${escapeHTML(note.category || 'Uncategorised')}
+            </small>
+
+            <div class="note-tags">
+                ${(note.tags || []).map(tag =>
+                    `<span>${escapeHTML(tag)}</span>`
+                ).join('')}
+            </div>
+
+            <div class="note-actions">
+                <button type="button" data-action="edit">Edit</button>
+                <button type="button" data-action="unarchive">Unarchive</button>
+                <button type="button" data-action="delete">Delete</button>
+            </div>
+        </article>
+    `).join('');
+}
+
 // Display notes
 function displayNotes() {
     if (!notesContainer) return;
@@ -109,6 +198,10 @@ function displayNotes() {
         filteredNotes = filteredNotes.filter(note => note.isPinned);
     } else if (currentFilter === 'favourite') {
         filteredNotes = filteredNotes.filter(note => note.isFavourite);
+    } else if (currentFilter === 'archived') {
+        // Load archived notes separately
+        loadArchivedNotes();
+        return;
     }
 
     console.log('Filtered notes:', filteredNotes.length);
@@ -166,6 +259,7 @@ function displayNotes() {
                 <button type="button" data-action="favourite">
                     ${note.isFavourite ? 'Unfavourite' : 'Favourite'}
                 </button>
+                <button type="button" data-action="archive">Archive</button>
                 <button type="button" data-action="delete">Delete</button>
             </div>
         </article>
@@ -249,13 +343,34 @@ notesContainer?.addEventListener('click', async event => {
             showToast(note.isFavourite ? 'Removed from favourites.' : 'Added to favourites.');
         }
 
+        if (action === 'archive') {
+            await apiRequest(`/api/notes/${noteId}/archive`, {
+                method: 'PATCH'
+            });
+
+            showToast('Note archived successfully!');
+        }
+
+        if (action === 'unarchive') {
+            await apiRequest(`/api/notes/${noteId}/unarchive`, {
+                method: 'PATCH'
+            });
+
+            showToast('Note unarchived successfully!');
+        }
+
         if (action === 'delete') {
             // Delete without changing tabs
             await loadNotes();
             return;
         }
 
-        await loadNotes();
+        // Reload based on current filter
+        if (currentFilter === 'archived') {
+            await loadArchivedNotes();
+        } else {
+            await loadNotes();
+        }
 
     } catch (error) {
         showToast(error.message, 'error');
